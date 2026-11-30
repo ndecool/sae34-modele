@@ -1,0 +1,14 @@
+# Fins de ligne LF forcées pour tout ce qui est exécuté ou lu dans les conteneurs Linux :
+# sous Windows, un checkout en CRLF casse les scripts (« /bin/sh^M: bad interpreter »)
+# et certaines configurations.
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.conf text eol=lf
+*.sql text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+.env.example text eol=lf
+dns/config/** text eol=lf
+radius/raddb/** text eol=lf

@@ -1,0 +1,40 @@
+# POP (Point of Presence) de la SAÉ 34 : 6 services « from scratch » sur Debian trixie.
+# Compléter chaque ??? (voir les TODO), puis :
+#   cp .env.example .env && docker compose up -d --build && ./tests.sh
+# Le fichier est du YAML valide, mais « docker compose » le refuse tant qu'il reste des ??? : c'est normal.
+# Les noms de services, du réseau (pop-net) et du volume (pg-data) sont imposés.
+
+services:
+  ntp:
+    build: ./ntp
+    ports: [ "???:???/udp" ]               # TODO : port NTP ?
+    networks: [ pop-net ]
+  dns:
+    build: ./dns
+    ports: [ "127.0.0.1:???:???/udp",      # TODO : ports DNS ?
+             "127.0.0.1:???:???/tcp" ]
+    networks: [ pop-net ]
+  vpn:
+    build: ./vpn
+    cap_add: [ "???" ]                     # TODO : droit pour l'interface TUN ?
+    devices: [ "/dev/net/tun" ]
+    ports: [ "1194:1194/udp" ]
+    networks: [ pop-net ]
+  postgres:
+    build: ./postgres
+    environment: { POSTGRES_PASSWORD: "???" }  # TODO : où ranger ce secret ?
+    volumes: [ "pg-data:/var/lib/postgresql" ]
+    healthcheck: { test: [ "CMD", "pg_isready" ], interval: 5s }
+    networks: [ pop-net ]
+  radius:
+    build: ./radius
+    ports: [ "1812:1812/udp" ]
+    depends_on: { "???": { condition: service_healthy } }  # TODO
+    environment: { DB_HOST: "???" }        # TODO : nom du service DB ?
+    networks: [ pop-net ]
+  mcp:
+    build: ./mcp
+    ports: [ "127.0.0.1:???:???" ]         # TODO : port du serveur MCP ?
+    networks: [ pop-net ]
+networks: { pop-net: {} }
+volumes: { pg-data: {} }

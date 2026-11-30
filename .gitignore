@@ -1,0 +1,7 @@
+# Secrets locaux : seul .env.example est commité
+.env
+# Profils VPN (contiennent une clé privée)
+*.ovpn
+# Python
+__pycache__/
+.venv/

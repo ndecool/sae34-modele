@@ -1,0 +1,6 @@
+-- Initialisation de la base RADIUS. Fichier à écrire.
+--
+-- TODO : base et rôle utilisés par FreeRADIUS.
+-- TODO : tables du schéma SQL de FreeRADIUS (au minimum celle des mots de passe).
+--        Le schéma officiel est fourni par le paquet freeradius-postgresql.
+-- TODO : l'abonné de test (TEST_USER / TEST_PASSWORD de votre .env).
